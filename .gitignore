@@ -1,0 +1,28 @@
+# gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# android studio
+.idea/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# signing material — never committed
+keystore.properties
+*.jks
+*.keystore
+
+# python cache
+__pycache__/
+*.pyc
+
+# os
+.DS_Store
+Thumbs.db
+
+# build output
+out/

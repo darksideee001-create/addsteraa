@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Reader</string>
+    <string name="accessibility_description">Keeps the reader in sync with the system.</string>
+</resources>
