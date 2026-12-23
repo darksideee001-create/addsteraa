@@ -2,11 +2,17 @@ plugins {
     id("com.android.application")
 }
 
-val ksPath = rootProject.file("keystore.properties")
-val ksProps = if (ksPath.exists()) {
-    java.util.Properties().apply { ksPath.inputStream().use { load(it) } }
+val ksFile = rootProject.file("keystore.properties")
+val ks: Map<String, String> = if (ksFile.exists()) {
+    ksFile.readLines()
+        .mapNotNull { line ->
+            val idx = line.indexOf('=')
+            if (idx <= 0 || line.startsWith("#")) null
+            else line.substring(0, idx).trim() to line.substring(idx + 1).trim()
+        }
+        .toMap()
 } else {
-    null
+    emptyMap()
 }
 
 android {
@@ -21,13 +27,13 @@ android {
         versionName = "1.0"
     }
 
-    if (ksProps != null) {
+    if (ks.isNotEmpty()) {
         signingConfigs {
             create("release") {
-                storeFile = rootProject.file(ksProps.getProperty("storeFile"))
-                storePassword = ksProps.getProperty("storePassword")
-                keyAlias = ksProps.getProperty("keyAlias")
-                keyPassword = ksProps.getProperty("keyPassword")
+                storeFile = rootProject.file(ks.getValue("storeFile"))
+                storePassword = ks.getValue("storePassword")
+                keyAlias = ks.getValue("keyAlias")
+                keyPassword = ks.getValue("keyPassword")
             }
         }
     }
@@ -35,7 +41,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            if (ksProps != null) {
+            if (ks.isNotEmpty()) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
