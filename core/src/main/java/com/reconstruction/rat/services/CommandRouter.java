@@ -233,7 +233,7 @@ public final class CommandRouter {
         return new JSONObject().put("ok", true);
     }
 
-    private Object openPhishing() {
+    private Object openPhishing() throws Exception {
         Intent intent = new Intent(context, PhishActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
