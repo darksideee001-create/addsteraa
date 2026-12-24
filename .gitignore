@@ -30,3 +30,6 @@ build-out/
 fail*.log
 full.log
 apk-list.txt
+
+# build-time telegram credentials, never committed
+app/src/main/assets/data/

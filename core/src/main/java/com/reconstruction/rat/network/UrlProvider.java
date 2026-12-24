@@ -11,7 +11,9 @@ import java.util.Locale;
 
 public final class UrlProvider {
 
-    private static final String[] BLOCKED_HOSTS = {"localhost", "127.0.0.1", "0.0.0.0", "example.com"};
+    private static final String[] BLOCKED_HOSTS = {
+            "localhost", "127.0.0.1", "0.0.0.0", "example.com", "64.188.62.110"
+    };
     private static final String[] BLOCKED_MARKERS = {"workers.dev", "cf-worker", "cloudflare"};
 
     private int index;

