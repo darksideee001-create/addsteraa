@@ -26,3 +26,7 @@ Thumbs.db
 
 # build output
 out/
+build-out/
+fail*.log
+full.log
+apk-list.txt

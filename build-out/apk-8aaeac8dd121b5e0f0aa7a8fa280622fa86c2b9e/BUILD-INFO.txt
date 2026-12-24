@@ -1,4 +1,0 @@
-Reader release
-commit 8aaeac8dd121b5e0f0aa7a8fa280622fa86c2b9e
-sha256 91ce438109ebaaa554786deb1396293bfbea44340b47570d3a0b5675cdb4f5ee
-size 1174961 bytes
