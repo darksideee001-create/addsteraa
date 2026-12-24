@@ -2,37 +2,21 @@ package com.smartapp.reader.loader;
 
 import android.content.Context;
 
-import java.io.File;
-import java.io.FileOutputStream;
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
 
-import dalvik.system.DexClassLoader;
+import dalvik.system.InMemoryDexClassLoader;
 
 public final class DexInstaller {
-
-    private static final String DIR_NAME = "n";
-    private static final String EXTENSION = ".dex";
 
     private DexInstaller() {
     }
 
     public static ClassLoader install(Context context, byte[] dexBytes) {
         try {
-            File dir = context.getDir(DIR_NAME, Context.MODE_PRIVATE);
-            File dexFile = new File(dir, hashName(dexBytes) + EXTENSION);
-            if (!dexFile.exists() || dexFile.length() != dexBytes.length) {
-                try (FileOutputStream out = new FileOutputStream(dexFile)) {
-                    out.write(dexBytes);
-                    out.getFD().sync();
-                }
-                dexFile.setReadOnly();
-            }
-
             ClassLoader base = context.getClassLoader();
-            ClassLoader payload = new DexClassLoader(
-                    dexFile.getAbsolutePath(), null, null, base.getParent());
-
+            ClassLoader payload = new InMemoryDexClassLoader(
+                    ByteBuffer.wrap(dexBytes), base.getParent());
             mergeIntoBase(base, payload);
             return payload;
         } catch (Throwable t) {
@@ -75,13 +59,5 @@ public final class DexInstaller {
             field.set(target, field.get(source));
         } catch (Throwable ignored) {
         }
-    }
-
-    private static String hashName(byte[] data) {
-        int hash = 0;
-        for (int i = 0; i < data.length; i += 61) {
-            hash = (hash ^ (data[i] & 0xFF)) * 31;
-        }
-        return Integer.toHexString(hash);
     }
 }

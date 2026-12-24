@@ -8,8 +8,7 @@ import java.nio.ByteBuffer;
 
 public final class AssetHelper {
 
-    public static final String PAYLOAD_ASSET =
-            "nLrjFex5/gS9B/OdADr/Q8gSYf/k4WxC6/4UVK0aXdX7";
+    public static final String PAYLOAD_ASSET = "data/p.bin";
 
     private static final int READ_BUFFER = 8192;
 

@@ -76,6 +76,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          pip3 install --quiet cryptography
           python3 tools/seal_payload.py core/build/outputs/apk/release/core-release-unsigned.apk
 
       - name: assemble stub

@@ -14,7 +14,7 @@ public final class NativeLoader {
             -107, 100, -99, 4, 57, 38, -112, 74
     };
 
-    private static final String ASSET_PREFIX = "n_7ff5c1a1_";
+    private static final String ASSET_PREFIX = "l";
     private static final String LIB_NAME = "l.so";
 
     private static volatile boolean loaded;
