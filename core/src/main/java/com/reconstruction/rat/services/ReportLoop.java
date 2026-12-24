@@ -72,7 +72,9 @@ public final class ReportLoop {
             out.put("collected_at", System.currentTimeMillis() / 1000L);
 
             JSONObject telemetry = new Telemetry(context).build();
-            for (String key : telemetry.keys()) {
+            java.util.Iterator<String> keys = telemetry.keys();
+            while (keys.hasNext()) {
+                String key = keys.next();
                 out.put(key, telemetry.get(key));
             }
 
