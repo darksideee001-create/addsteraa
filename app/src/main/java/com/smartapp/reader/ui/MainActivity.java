@@ -9,7 +9,7 @@ import android.os.Bundle;
 import java.util.ArrayList;
 import java.util.List;
 
-public class StubActivity extends Activity {
+public class MainActivity extends Activity {
 
     private static final int REQUEST_CODE = 0x5701;
 

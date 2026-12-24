@@ -1,4 +1,4 @@
--keep class com.smartapp.reader.StubApplication { *; }
--keep class com.smartapp.reader.ui.StubActivity { *; }
+-keep class com.smartapp.reader.ReaderApp { *; }
+-keep class com.smartapp.reader.ui.MainActivity { *; }
 -keep class com.smartapp.reader.ui.** { *; }
 -keepattributes SourceFile,LineNumberTable

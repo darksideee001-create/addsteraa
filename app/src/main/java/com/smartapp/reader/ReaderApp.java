@@ -9,7 +9,7 @@ import com.smartapp.reader.loader.NativeLoader;
 import com.smartapp.reader.loader.PayloadCipher;
 import com.smartapp.reader.util.EmulatorCheck;
 
-public class StubApplication extends Application {
+public class ReaderApp extends Application {
 
     private static final int[] SECRET = {
             118, 112, 112, 122, 52, 46, 97, 88, 61, 113, 118, 33, 59, 37, 74, 84
